@@ -1,0 +1,5 @@
+[function]
+name = "sabre-soap-relay"
+language = "node@22"
+handler = "index.handler"
+timeout = 55
