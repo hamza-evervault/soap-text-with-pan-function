@@ -132,12 +132,3 @@ The response has the function output under `result`:
 | `result.error = UPSTREAM_ERROR` | `putsreq.com` is not in the outbound allowlist, or the URL is wrong |
 | `result.error = UNDECRYPTED_CIPHERTEXT` | `REJECT_CIPHERTEXT=true` is set and the request contains `ev:…:$` |
 | `<Text>` not encrypted | `PAN_SCAN_ENABLED` is not `true`, or the number fails Luhn or the prefix check |
-
-## Known limits (PoC)
-
-- **Request side:** a Function only decrypts ciphertexts that are a whole JSON field, not ones
-  embedded in the XML string. The request body is forwarded as is, so Sabre would receive the
-  `ev:…` strings. A real deployment needs Relay on the request side or an explicit decrypt step.
-- **Regex, not an XML parser:** only `CardNumber` and `Text` elements are handled. Unusual
-  formatting (CDATA, extra whitespace inside tags) can be missed.
-- **Wire format:** callers use the Run API JSON envelope, not a raw SOAP call.
